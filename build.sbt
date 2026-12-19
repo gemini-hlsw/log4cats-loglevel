@@ -1,9 +1,10 @@
 Global / onChangedBuildSource := ReloadOnSourceChanges
 
-ThisBuild / crossScalaVersions := List("3.2.0")
+ThisBuild / crossScalaVersions := List("3.10.1")
 ThisBuild / tlBaseVersion      := "0.4"
 
-ThisBuild / tlCiReleaseBranches := Seq("master")
+ThisBuild / tlCiReleaseBranches     := Seq("master")
+ThisBuild / lucumaSlackNotifyBranch := "master"
 
 lazy val root = project
   .in(file("."))
@@ -11,12 +12,12 @@ lazy val root = project
     name    := "log4cats-loglevel",
     scalacOptions += "-language:implicitConversions",
     libraryDependencies ++= Seq(
-      "org.typelevel" %%% "cats-effect"   % "3.5.7",
-      "org.typelevel" %%% "log4cats-core" % "2.6.0"
+      "org.typelevel" %%% "cats-effect"   % "3.7.1",
+      "org.typelevel" %%% "log4cats-core" % "2.8.0"
     ),
     useYarn := true,
     Compile / npmDependencies ++= Seq(
-      "loglevel" -> "1.7.1"
+      "loglevel" -> "1.9.2"
     )
   )
   .enablePlugins(ScalaJSBundlerPlugin)
