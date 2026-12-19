@@ -1,4 +1,4 @@
-// Copyright (c) 2016-2023 Association of Universities for Research in Astronomy, Inc. (AURA)
+// Copyright (c) 2016-2026 Association of Universities for Research in Astronomy, Inc. (AURA)
 // For license information see LICENSE or https://opensource.org/licenses/BSD-3-Clause
 
 package log4cats.loglevel
@@ -13,16 +13,16 @@ trait ThrowableFormatter {
 class StandardThrowableFormatter(
   val useLocalizedThrowableMessages: Boolean = false
 ) extends ThrowableFormatter {
-  private[this] final val indentSize   = 8
-  private[this] final val indentString = " " * indentSize
+  private final val indentSize   = 8
+  private final val indentString = " " * indentSize
 
   def apply(t: Throwable)(message: => String): String =
     s"$message:\n${renderStackTrace(t)}"
 
-  protected[this] def renderStackTrace(t: Throwable): String =
+  protected def renderStackTrace(t: Throwable): String =
     (t +: unfoldCauses(t)).map(renderOneStack).mkString("Caused by: ")
 
-  protected[this] def renderOneStack(t: Throwable): String = {
+  protected def renderOneStack(t: Throwable): String = {
     val className = t.getClass.getName
     val message   = if (useLocalizedThrowableMessages) t.getLocalizedMessage else t.getMessage
     val stack     = {
@@ -47,7 +47,7 @@ class StandardThrowableFormatter(
     s"$className: $message\n${stack.mkString}"
   }
 
-  private[this] def unfoldCauses(t: Throwable): Seq[Throwable] = {
+  private def unfoldCauses(t: Throwable): Seq[Throwable] = {
     def unfold[A, B](b: B)(fn: B => Option[(A, B)]): Seq[A] = {
       @tailrec def helper(b: B, accum: Vector[A]): Seq[A] =
         fn(b) match {

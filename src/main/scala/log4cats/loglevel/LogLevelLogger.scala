@@ -1,15 +1,15 @@
-// Copyright (c) 2016-2023 Association of Universities for Research in Astronomy, Inc. (AURA)
+// Copyright (c) 2016-2026 Association of Universities for Research in Astronomy, Inc. (AURA)
 // For license information see LICENSE or https://opensource.org/licenses/BSD-3-Clause
 
 package log4cats.loglevel
 
 import cats.effect.Sync
 import org.typelevel.log4cats.SelfAwareLogger
-import typings.loglevel.loglevelNumbers._
+import typings.loglevel.loglevelNumbers.*
 import typings.loglevel.mod.LogLevelDesc
 import typings.loglevel.mod.LogLevelNumbers
+import typings.loglevel.mod.Logger as Base
 import typings.loglevel.mod.^
-import typings.loglevel.mod.{Logger => Base}
 
 object LogLevelLogger {
   type Level = LogLevelNumbers
@@ -27,11 +27,11 @@ object LogLevelLogger {
 
   def setLevel(level:        LogLevelDesc): Unit = ^.setLevel(level)
   def setDefaultLevel(level: LogLevelDesc): Unit = ^.setDefaultLevel(level)
-  def disableAll(): Unit = ^.disableAll()
-  def enableAll(): Unit  = ^.enableAll()
-  def getLevel: Level    = ^.getLevel().asInstanceOf[Level]
+  def disableAll(): Unit                         = ^.disableAll()
+  def enableAll(): Unit                          = ^.enableAll()
+  def getLevel: Level                            = ^.getLevel().asInstanceOf[Level]
 
-  def createForRoot[F[_]: Sync] = fromLogLevel[F](^)
+  def createForRoot[F[_]: Sync]                  = fromLogLevel[F](^)
   def createByName[F[_]: Sync](name:   String)   = fromLogLevel[F](^.getLogger(name))
   def createByClass[F[_]: Sync](clazz: Class[?]) = fromLogLevel[F](^.getLogger(clazz.getName))
 
