@@ -1,2 +1,2 @@
-addSbtPlugin("edu.gemini"    % "sbt-lucuma-lib"      % "0.16.13")
+addSbtPlugin("edu.gemini"    % "sbt-lucuma-lib"      % "0.16.15")
 addSbtPlugin("ch.epfl.scala" % "sbt-scalajs-bundler" % "0.21.1")
