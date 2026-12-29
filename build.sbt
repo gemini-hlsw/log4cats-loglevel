@@ -12,7 +12,7 @@ lazy val root = project
     name    := "log4cats-loglevel",
     scalacOptions += "-language:implicitConversions",
     libraryDependencies ++= Seq(
-      "org.typelevel" %%% "cats-effect"   % "3.7.1",
+      "org.typelevel" %%% "cats-effect"   % "3.7.2",
       "org.typelevel" %%% "log4cats-core" % "2.8.0"
     ),
     useYarn := true,
